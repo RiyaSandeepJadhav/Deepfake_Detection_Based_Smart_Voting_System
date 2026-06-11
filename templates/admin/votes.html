@@ -1,0 +1,36 @@
+{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4">
+    <h4 class="text-light mb-3">Votes Log</h4>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Voter ID</th>
+                    <th>Candidate ID</th>
+                    <th>Candidate Name</th>
+                    <th>Position</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vote in votes %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ vote.voter_id }}</td>
+                        <td>{{ vote.candidate_code }}</td>
+                        <td>{{ vote.candidate_name }}</td>
+                        <td>{{ vote.position }}</td>
+                        <td>{{ vote.timestamp }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No votes yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

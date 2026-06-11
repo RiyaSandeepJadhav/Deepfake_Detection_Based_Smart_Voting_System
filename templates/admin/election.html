@@ -1,0 +1,33 @@
+{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4 mb-4">
+    <h4 class="text-light mb-3">Election Control</h4>
+    <p class="text-light-75 mb-3">Use states to enforce election integrity: voting is allowed only when state is <strong>OPEN</strong>.</p>
+    <form method="post" class="row g-3 align-items-end">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="set_state">
+        <div class="col-md-4">
+            <label class="form-label text-light">Current State</label>
+            <select class="form-select" name="state" required>
+                {% for item in states %}
+                    <option value="{{ item }}" {% if item == state %}selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary action-btn" type="submit">Update State</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card p-4">
+    <h5 class="text-light mb-3">Reset Votes (Demo Only)</h5>
+    <p class="text-light-75 mb-3">This resets only vote-related data: `votes`, `has_voted`, and candidate `vote_count`.</p>
+    <p class="text-light-75">Current totals: <strong>{{ total_votes }}</strong> votes from <strong>{{ total_voters }}</strong> voters.</p>
+    <form method="post" onsubmit="return confirm('Reset all vote status and counts?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="reset_votes">
+        <button class="btn btn-warning action-btn" type="submit">Reset Vote Status</button>
+    </form>
+</div>
+{% endblock %}

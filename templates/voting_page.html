@@ -1,0 +1,45 @@
+{% extends 'base_voter.html' %}
+{% block content %}
+<div class="container reveal">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="text-light mb-0">Cast Your Vote</h3>
+            <small class="text-light-75">Voter ID: {{ voter.voter_id }} | {{ voter.name }}</small>
+        </div>
+    </div>
+
+    <form action="{{ url_for('submit_vote') }}" method="post" id="voteForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="row g-4">
+            {% for candidate in candidates %}
+                <div class="col-md-4">
+                    <div class="candidate-card h-100">
+                        <img src="{{ photo_url(candidate.photo) }}" class="candidate-photo" alt="Candidate Photo">
+                        <h5 class="mt-3 mb-1">{{ candidate.name }}</h5>
+                        <div class="form-check vote-radio-wrap">
+                            <input class="form-check-input" type="radio" name="candidate_id" value="{{ candidate.id }}" id="candidate{{ candidate.id }}" required>
+                            <label class="form-check-label" for="candidate{{ candidate.id }}">Select Candidate</label>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success btn-lg action-btn">
+                <i class="bi bi-check-circle me-2"></i>Vote
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById("voteForm").addEventListener("submit", function () {
+        const submitButton = this.querySelector("button[type='submit']");
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting Vote...';
+    });
+</script>
+{% endblock %}

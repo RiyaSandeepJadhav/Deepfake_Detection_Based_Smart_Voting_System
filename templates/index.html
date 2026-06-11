@@ -1,0 +1,62 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7 reveal">
+                <h1 class="display-5 fw-bold text-light">Deepfake Detection Based Smart Voting System</h1>
+                <p class="lead text-light-50 mt-3">
+                    Secure digital voting for campus elections using voter ID, live webcam capture,
+                    deepfake screening, and face recognition verification.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{{ url_for('voter_verification') }}" class="btn btn-lg btn-primary action-btn">
+                        <i class="bi bi-camera-video me-2"></i>Start Voter Verification
+                    </a>
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-lg btn-outline-light action-btn">
+                        <i class="bi bi-person-gear me-2"></i>Admin Login
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 reveal">
+                <div class="glass-card p-4">
+                    <h5 class="mb-3 text-light">Security Layers</h5>
+                    <ul class="list-unstyled mb-0 text-light-75">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Voter ID Validation</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Live Webcam Capture</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Deepfake Detection</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Face Recognition Match</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>One-Vote Enforcement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mt-5 reveal">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="bi bi-person-badge feature-icon"></i>
+                <h5>Smart Voter Authentication</h5>
+                <p>Unique voter ID validation from secure records.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="bi bi-shield-check feature-icon"></i>
+                <h5>Deepfake Defense</h5>
+                <p>AI checks camera frames before identity verification.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="bi bi-bar-chart-line feature-icon"></i>
+                <h5>Live Results Dashboard</h5>
+                <p>Admin panel tracks voters, votes, participation, and winner.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

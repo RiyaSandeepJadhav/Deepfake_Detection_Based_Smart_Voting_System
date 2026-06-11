@@ -1,0 +1,80 @@
+﻿{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4 mb-4">
+    <h4 class="text-light mb-2">Election Results</h4>
+    {% if winner %}
+        <p class="mb-0 text-light-75">Leading Candidate: <strong>{{ winner.name }}</strong> ({{ winner.party }}) with <strong>{{ winner.vote_count }}</strong> votes.</p>
+    {% else %}
+        <p class="mb-0 text-light-75">No candidates available.</p>
+    {% endif %}
+</div>
+
+<div class="glass-card p-4 mb-4">
+    <canvas id="resultsChart"></canvas>
+</div>
+
+<div class="glass-card p-4">
+    <h5 class="text-light mb-3">Detailed Result Table</h5>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped">
+            <thead>
+                <tr>
+                    <th>Candidate ID</th>
+                    <th>Candidate Name</th>
+                    <th>Position</th>
+                    <th>Total Votes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in candidates %}
+                    <tr {% if winner and c.id == winner.id %}class="table-success"{% endif %}>
+                        <td>{{ c.candidate_code }}</td>
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.party }}</td>
+                        <td>{{ c.vote_count }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="text-center">No result data.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = {{ candidates | map(attribute='name') | list | tojson }};
+    const voteData = {{ candidates | map(attribute='vote_count') | list | tojson }};
+
+    new Chart(document.getElementById('resultsChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Total Votes',
+                data: voteData,
+                backgroundColor: [
+                    'rgba(22, 163, 74, 0.65)',
+                    'rgba(59, 130, 246, 0.65)',
+                    'rgba(245, 158, 11, 0.65)',
+                    'rgba(236, 72, 153, 0.65)',
+                    'rgba(168, 85, 247, 0.65)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { color: '#e6f6ff' } },
+                x: { ticks: { color: '#e6f6ff' } }
+            },
+            plugins: {
+                legend: { labels: { color: '#e6f6ff' } }
+            }
+        }
+    });
+</script>
+{% endblock %}

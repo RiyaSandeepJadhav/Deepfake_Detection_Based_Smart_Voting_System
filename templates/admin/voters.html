@@ -1,0 +1,67 @@
+{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4 mb-4">
+    <h4 class="text-light mb-3">Add Voter</h4>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="col-md-3">
+            <input type="text" class="form-control" name="voter_id" placeholder="Voter ID" required>
+        </div>
+        <div class="col-md-3">
+            <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" name="address" placeholder="Address" required>
+        </div>
+        <div class="col-md-2">
+            <input type="file" class="form-control" name="photo" accept="image/*">
+        </div>
+        <div class="col-12">
+            <button class="btn btn-primary action-btn" type="submit">Add Voter</button>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card p-4">
+    <h4 class="text-light mb-3">Voter List</h4>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Photo</th>
+                    <th>Voter ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Has Voted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for voter in voters %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><img src="{{ photo_url(voter.photo_path) }}" width="50" class="rounded" alt="voter"></td>
+                        <td>{{ voter.voter_id }}</td>
+                        <td>{{ voter.name }}</td>
+                        <td>{{ voter.address }}</td>
+                        <td>
+                            {% if voter.has_voted %}
+                                <span class="badge text-bg-success">Yes</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post" action="{{ url_for('delete_voter', voter_pk=voter.id) }}" onsubmit="return confirm('Delete this voter?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

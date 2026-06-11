@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container reveal">
+    <div class="glass-card p-4 p-md-5">
+        <h2 class="text-light mb-3">About This Project</h2>
+        <p class="text-light-75">
+            This platform is a secure digital election system designed for college voting.
+            It combines real-time webcam capture, deepfake screening, and face matching to prevent spoofing and identity fraud.
+        </p>
+        <div class="row mt-4 g-3">
+            <div class="col-md-6">
+                <div class="mini-card">
+                    <h5>Core Technologies</h5>
+                    <p class="mb-0">Flask, SQLite, OpenCV, TensorFlow, face_recognition, Bootstrap, WebRTC.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mini-card">
+                    <h5>Security Focus</h5>
+                    <p class="mb-0">Multi-step identity checks and strict one-vote-per-voter enforcement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

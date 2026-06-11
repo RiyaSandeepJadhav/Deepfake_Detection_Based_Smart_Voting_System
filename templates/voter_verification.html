@@ -1,0 +1,59 @@
+{% extends 'base_voter.html' %}
+{% block content %}
+<div class="container reveal">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <h3 class="text-light mb-3">Voter Verification</h3>
+                <p class="text-light-75">Enter your Voter ID. After validation, start camera and verify. Keep only one face in the frame and remove any phone/photo from view.</p>
+
+                <label class="form-label text-light">Voter ID</label>
+                <div class="input-group mb-3">
+                    <input type="text" id="voterIdInput" class="form-control" placeholder="e.g. VOTE1001" autocomplete="off">
+                    <button class="btn btn-primary" id="validateVoterBtn">Validate</button>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-light" id="startCameraBtn" disabled>
+                        <i class="bi bi-camera-video me-2"></i>Start Camera
+                    </button>
+                    <button class="btn btn-warning" id="captureBtn" disabled>
+                        <i class="bi bi-camera me-2"></i>Capture Preview
+                    </button>
+                    <button class="btn btn-success" id="verifyBtn" disabled>
+                        <i class="bi bi-shield-check me-2"></i>Verify Identity
+                    </button>
+                </div>
+
+                <div id="statusBox" class="status-box mt-3" role="status" aria-live="polite">Status: Waiting for Voter ID validation.</div>
+
+                <small id="livenessHint" class="text-light-75 d-block mt-2">Tip: Keep your face centered and close to the camera, blink naturally, and ensure only one person is visible. Remove any phone/photo from the camera view.</small>
+
+                <div class="d-none mt-3" id="loaderWrap">
+                    <div class="d-flex align-items-center gap-2 text-light">
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                        <span>Running quick security checks...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="glass-card p-4">
+                <h5 class="text-light mb-3">Live Camera Preview</h5>
+                <div class="camera-frame">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" class="d-none"></canvas>
+                </div>
+                <div class="mt-3">
+                    <img id="capturedPreview" class="img-fluid rounded d-none" alt="Captured Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/voter_verification.js') }}"></script>
+{% endblock %}

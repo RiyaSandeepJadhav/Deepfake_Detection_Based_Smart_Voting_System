@@ -1,0 +1,68 @@
+﻿{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4 mb-4">
+    <h4 class="text-light mb-3">Add Candidate</h4>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="col-md-3"><input type="text" class="form-control" name="candidate_code" placeholder="Candidate ID (e.g. CAND-101)"></div>
+        <div class="col-md-3"><input type="text" class="form-control" name="name" placeholder="Candidate Name" required></div>
+        <div class="col-md-3"><input type="text" class="form-control" name="position" placeholder="Position (e.g. President)" required></div>
+        <div class="col-md-3"><input type="file" class="form-control" name="photo" accept="image/*"></div>
+        <div class="col-12"><button class="btn btn-primary action-btn" type="submit">Add Candidate</button></div>
+    </form>
+</div>
+
+<div class="glass-card p-4">
+    <h4 class="text-light mb-3">Candidate List</h4>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Photo</th>
+                    <th>Candidate ID</th>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Votes</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidates %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><img src="{{ photo_url(candidate.photo) }}" width="56" class="rounded" alt="candidate"></td>
+                        <td>{{ candidate.candidate_code }}</td>
+                        <td>{{ candidate.name }}</td>
+                        <td>{{ candidate.party }}</td>
+                        <td>{{ candidate.vote_count }}</td>
+
+                        {% if candidate.candidate_code == 'NOTA' %}
+                            <td><span class="badge text-bg-secondary">Locked</span></td>
+                            <td><span class="badge text-bg-secondary">Locked</span></td>
+                        {% else %}
+                            <td>
+                                <form class="d-flex gap-2" method="post" enctype="multipart/form-data" action="{{ url_for('edit_candidate', candidate_id=candidate.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="text" class="form-control form-control-sm" name="candidate_code" value="{{ candidate.candidate_code }}" required>
+                                    <input type="text" class="form-control form-control-sm" name="name" value="{{ candidate.name }}" required>
+                                    <input type="text" class="form-control form-control-sm" name="position" value="{{ candidate.party }}" required>
+                                    <input type="file" class="form-control form-control-sm" name="photo" accept="image/*">
+                                    <button class="btn btn-sm btn-warning" type="submit">Save</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" action="{{ url_for('delete_candidate', candidate_id=candidate.id) }}" onsubmit="return confirm('Delete this candidate?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

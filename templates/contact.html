@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container reveal">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+                <h3 class="text-light mb-3">Contact Election Team</h3>
+                <p class="text-light-75 mb-2"><i class="bi bi-envelope me-2"></i>election@college.edu</p>
+                <p class="text-light-75 mb-2"><i class="bi bi-telephone me-2"></i>+91-9876543210</p>
+                <p class="text-light-75 mb-0"><i class="bi bi-geo-alt me-2"></i>College Main Block, Election Cell</p>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="glass-card p-4">
+                <h4 class="text-light mb-3">Submit Feedback</h4>
+                <form method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-light">User ID</label>
+                            <input type="text" class="form-control" name="userid" placeholder="Optional">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-light">Rating</label>
+                            <select class="form-select" name="rating" required>
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Good</option>
+                                <option value="3">3 - Average</option>
+                                <option value="2">2 - Poor</option>
+                                <option value="1">1 - Bad</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-light">Feedback</label>
+                            <textarea class="form-control" name="feedback" rows="4" required placeholder="Share your experience..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary action-btn" type="submit"><i class="bi bi-send me-2"></i>Send Feedback</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

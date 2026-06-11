@@ -1,0 +1,23 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="container reveal">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-5">
+            <div class="glass-card p-4 text-center h-100">
+                <i class="bi bi-person-check display-4 text-info"></i>
+                <h4 class="text-light mt-3">Voter Login</h4>
+                <p class="text-light-75">Continue with Smart Voter ID and live camera verification.</p>
+                <a href="{{ url_for('voter_verification') }}" class="btn btn-primary action-btn w-100">Go To Verification</a>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="glass-card p-4 text-center h-100">
+                <i class="bi bi-shield-lock display-4 text-warning"></i>
+                <h4 class="text-light mt-3">Admin Login</h4>
+                <p class="text-light-75">Manage voters, candidates, and election results dashboard.</p>
+                <a href="{{ url_for('admin_login') }}" class="btn btn-outline-light action-btn w-100">Go To Admin</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

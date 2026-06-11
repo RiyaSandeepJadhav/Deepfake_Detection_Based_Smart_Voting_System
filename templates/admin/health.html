@@ -1,0 +1,35 @@
+{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4">
+    <h4 class="text-light mb-3">System Health</h4>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="mini-card h-100">
+                <h6 class="text-light">Database</h6>
+                {% if status.database.ok %}
+                    <span class="badge text-bg-success">Healthy</span>
+                {% else %}
+                    <span class="badge text-bg-danger">Error</span>
+                {% endif %}
+                {% if status.database.error %}
+                    <p class="text-warning small mt-2 mb-0">{{ status.database.error }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-card h-100">
+                <h6 class="text-light">AI Verification</h6>
+                <span class="badge text-bg-info">Enabled</span>
+                <p class="text-light-75 small mt-2 mb-0">Includes deepfake check, liveness check, and face match.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-card h-100">
+                <h6 class="text-light">Election State</h6>
+                <span class="badge text-bg-info">{{ status.election_state }}</span>
+                <p class="text-light-75 small mt-2 mb-0">Updated snapshot: {{ status.timestamp }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

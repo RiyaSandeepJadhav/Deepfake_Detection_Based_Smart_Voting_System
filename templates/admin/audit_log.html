@@ -1,0 +1,40 @@
+{% extends 'admin/base_admin.html' %}
+{% block admin_content %}
+<div class="glass-card p-4">
+    <h4 class="text-light mb-3">Tamper-Proof Audit Trail</h4>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Event</th>
+                    <th>Actor</th>
+                    <th>IP</th>
+                    <th>User Agent</th>
+                    <th>Details</th>
+                    <th>Timestamp</th>
+                    <th>Hash</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in logs %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ row.event_type }}</td>
+                        <td>{{ row.actor }}</td>
+                        <td>{{ row.ip_address }}</td>
+                        <td class="small">{{ row.user_agent }}</td>
+                        <td><code class="small">{{ row.details_json }}</code></td>
+                        <td>{{ row.created_at }}</td>
+                        <td><code class="small">{{ row.entry_hash[:16] }}...</code></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center">No audit entries found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
